@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cyril P — DevOps Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,700;1,400&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#07090f;--surface:#0d1018;--card:#111620;--card2:#151b28;
+  --border:#1c2336;--border2:#252d42;
+  --green:#3ddc84;--green-dim:#1a5c38;--green-glow:rgba(61,220,132,.15);
+  --cyan:#58d4f0;--yellow:#f5c842;--red:#ff6b6b;--purple:#c792ea;--orange:#ff9f43;
+  --text:#8b94a8;--text-bright:#e2e8f5;--text-dim:#3a4155;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.7;overflow-x:hidden}
+body::after{content:'';position:fixed;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(0,0,0,.025) 3px,rgba(0,0,0,.025) 4px);pointer-events:none;z-index:9998}
+
+/* ══════════ SCROLLBAR ══════════ */
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--green-dim);border-radius:2px}
+
+/* ══════════ NAV ══════════ */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;justify-content:space-between;align-items:center;padding:13px 52px;background:rgba(7,9,15,.9);backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+.nav-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:17px;color:var(--text-bright);letter-spacing:-.02em}
+.nav-logo em{color:var(--green);font-style:normal}
+.nav-links{display:flex;gap:32px}
+.nav-links a{color:var(--text-dim);text-decoration:none;font-size:11px;letter-spacing:.08em;text-transform:uppercase;transition:color .2s}
+.nav-links a:hover{color:var(--green)}
+.nav-cta{padding:7px 18px;background:var(--green);color:#000;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;border:none;cursor:pointer;text-decoration:none;letter-spacing:.06em;transition:all .2s}
+.nav-cta:hover{background:#5effaa;transform:translateY(-1px)}
+
+/* ══════════ HERO ══════════ */
+#hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;gap:0;align-items:center;padding-top:70px;position:relative;overflow:hidden}
+canvas#bg{position:absolute;inset:0;pointer-events:none;opacity:.08}
+.hero-left{padding:80px 52px;position:relative;z-index:1}
+.hero-right{padding:80px 52px 80px 24px;position:relative;z-index:1}
+
+.hero-status{display:inline-flex;align-items:center;gap:8px;font-size:10px;color:var(--green);border:1px solid var(--green-dim);padding:4px 14px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:22px}
+.hero-status::before{content:'';width:7px;height:7px;background:var(--green);border-radius:50%;animation:blink 1.3s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+
+h1.hero-name{font-family:'Syne',sans-serif;font-size:clamp(52px,6vw,84px);font-weight:800;color:var(--text-bright);line-height:.95;letter-spacing:-.04em;margin-bottom:14px}
+h1.hero-name em{color:var(--green);font-style:normal}
+.hero-role{font-size:13px;color:var(--cyan);margin-bottom:18px;letter-spacing:.04em}
+.hero-role::before{content:'↳ ';color:var(--text-dim)}
+.hero-bio{font-size:12px;color:var(--text);line-height:1.85;max-width:480px;margin-bottom:28px}
+
+.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border);margin-bottom:28px}
+.stat-box{background:var(--card);padding:14px 16px;text-align:center}
+.stat-box .n{font-family:'Syne',sans-serif;font-size:30px;font-weight:800;color:var(--green);line-height:1}
+.stat-box .l{font-size:10px;color:var(--text-dim);letter-spacing:.06em;margin-top:2px}
+
+.hero-btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{padding:10px 20px;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;letter-spacing:.06em;border:none;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:all .2s}
+.btn-g{background:var(--green);color:#000}.btn-g:hover{background:#5effaa;transform:translateY(-2px)}
+.btn-o{background:transparent;border:1px solid var(--cyan);color:var(--cyan)}.btn-o:hover{background:rgba(88,212,240,.08);transform:translateY(-2px)}
+.btn-p{background:transparent;border:1px solid var(--border2);color:var(--text)}.btn-p:hover{border-color:var(--green);color:var(--green);transform:translateY(-2px)}
+
+/* Hero terminal */
+.hero-terminal{background:var(--surface);border:1px solid var(--border);box-shadow:0 0 80px var(--green-glow)}
+.t-bar{display:flex;align-items:center;gap:10px;padding:10px 16px;background:var(--card);border-bottom:1px solid var(--border)}
+.t-dots{display:flex;gap:6px}
+.t-dots span{width:11px;height:11px;border-radius:50%}
+.t-dots span:nth-child(1){background:#ff5f57}
+.t-dots span:nth-child(2){background:#febc2e}
+.t-dots span:nth-child(3){background:#28c840}
+.t-name{flex:1;text-align:center;font-size:11px;color:var(--text-dim)}
+.t-body{padding:18px;min-height:320px;font-size:12px;line-height:1.9;overflow:hidden}
+.tl{display:flex;gap:8px;margin-bottom:1px}
+.tp{color:var(--green);flex-shrink:0}
+.tc{color:var(--text-bright)}
+.to{padding-left:14px}
+.to.g{color:var(--green)}.to.c{color:var(--cyan)}.to.y{color:var(--yellow)}.to.r{color:var(--red)}.to.p{color:var(--purple)}
+.t-cursor{display:inline-block;width:8px;height:13px;background:var(--green);animation:blink 1s infinite;vertical-align:middle;margin-left:2px}
+
+/* ══════════ SECTION WRAPPER ══════════ */
+.wrap{max-width:1140px;margin:0 auto;padding:88px 52px}
+.sec-hd{display:flex;align-items:center;gap:14px;margin-bottom:52px}
+.sec-num{font-size:10px;color:var(--text-dim);letter-spacing:.12em}
+.sec-title{font-family:'Syne',sans-serif;font-size:26px;font-weight:800;color:var(--text-bright);letter-spacing:-.02em}
+.sec-title em{color:var(--green);font-style:normal}
+.sec-line{flex:1;height:1px;background:var(--border)}
+
+/* ══════════ TECH STACK ══════════ */
+.stack-categories{display:flex;flex-direction:column;gap:0}
+.stack-cat{border:1px solid var(--border);margin-bottom:-1px;transition:border-color .2s}
+.stack-cat:hover{border-color:var(--border2);z-index:1}
+.stack-cat-header{display:flex;align-items:center;gap:14px;padding:14px 20px;cursor:pointer;user-select:none;background:var(--card)}
+.stack-cat-icon{font-size:18px;width:32px;text-align:center}
+.stack-cat-name{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;color:var(--text-bright);flex:1}
+.stack-cat-count{font-size:10px;color:var(--text-dim);border:1px solid var(--border);padding:2px 8px;letter-spacing:.06em}
+.stack-cat-arrow{color:var(--text-dim);transition:transform .3s;font-size:12px}
+.stack-cat.open .stack-cat-arrow{transform:rotate(90deg)}
+.stack-cat-body{display:none;padding:16px 20px 20px;background:var(--surface);border-top:1px solid var(--border)}
+.stack-cat.open .stack-cat-body{display:block}
+.skill-group{margin-bottom:18px}
+.skill-group:last-child{margin-bottom:0}
+.skill-group-label{font-size:10px;color:var(--text-dim);letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:11px;padding:4px 12px;border:1px solid var(--border);color:var(--text);background:var(--card);cursor:default;transition:all .2s;white-space:nowrap}
+.tag:hover{border-color:var(--green);color:var(--green);background:rgba(61,220,132,.05)}
+.tag.hot{border-color:var(--green-dim);color:var(--green)}
+.tag.warm{border-color:#2a3a50;color:var(--cyan)}
+
+/* Proficiency bars */
+.prof-bars{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.pb{display:flex;align-items:center;gap:10px}
+.pb-label{font-size:11px;color:var(--text);width:130px;flex-shrink:0}
+.pb-track{flex:1;height:4px;background:var(--border);position:relative}
+.pb-fill{height:100%;background:var(--green);position:relative;transition:width 1s ease}
+.pb-val{font-size:10px;color:var(--text-dim);width:30px;text-align:right}
+
+/* ══════════ FLIP CARDS ══════════ */
+.projects-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.flip-card{height:300px;perspective:1200px;cursor:pointer;-webkit-perspective:1200px}
+.flip-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;transition:transform .65s cubic-bezier(.4,0,.2,1)}
+.flip-card.flipped .flip-inner{transform:rotateY(180deg);-webkit-transform:rotateY(180deg)}
+.flip-front,.flip-back{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;padding:26px;border:1px solid var(--border);overflow:hidden}
+.flip-front{background:var(--card);display:flex;flex-direction:column;transform:rotateY(0deg);-webkit-transform:rotateY(0deg)}
+.flip-back{background:var(--card2);transform:rotateY(180deg);-webkit-transform:rotateY(180deg);border-color:var(--border2);display:flex;flex-direction:column}
+
+.proj-env{font-size:10px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px}
+.proj-env.aws{color:var(--orange)}.proj-env.onprem{color:var(--cyan)}.proj-env.tool{color:var(--purple)}.proj-env.hybrid{color:var(--yellow)}
+.flip-front h3{font-family:'Syne',sans-serif;font-size:18px;font-weight:700;color:var(--text-bright);margin-bottom:10px}
+.flip-front p{font-size:12px;color:var(--text);line-height:1.7;flex:1}
+.flip-hint{margin-top:14px;font-size:10px;color:var(--text-dim);display:flex;align-items:center;gap:6px}
+.flip-hint::before{content:'↻';color:var(--green)}
+
+.flip-back-title{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;color:var(--text-bright);margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--border)}
+.flip-back-title span{color:var(--green)}
+.back-skills{display:flex;flex-wrap:wrap;gap:6px;flex:1;align-content:flex-start;overflow:hidden}
+.back-tag{font-size:10px;padding:3px 10px;border:1px solid;letter-spacing:.04em;white-space:nowrap}
+.back-tag.g{border-color:var(--green-dim);color:var(--green);background:rgba(61,220,132,.05)}
+.back-tag.c{border-color:#1a3a4a;color:var(--cyan);background:rgba(88,212,240,.04)}
+.back-tag.y{border-color:#3a3010;color:var(--yellow);background:rgba(245,200,66,.04)}
+.back-tag.p{border-color:#2a1a3a;color:var(--purple);background:rgba(199,146,234,.04)}
+.back-tag.o{border-color:#3a2010;color:var(--orange);background:rgba(255,159,67,.04)}
+.back-tag.r{border-color:#3a1010;color:var(--red);background:rgba(255,107,107,.04)}
+.back-click{font-size:10px;color:var(--text-dim);margin-top:auto;padding-top:12px;border-top:1px solid var(--border)}
+
+/* ══════════ EXPERIENCE ══════════ */
+.exp-wrap{display:grid;grid-template-columns:220px 1fr;gap:0;border:1px solid var(--border);margin-bottom:0}
+.exp-wrap+.exp-wrap{margin-top:20px}
+.exp-left{background:var(--card);padding:28px;border-right:1px solid var(--border)}
+.exp-left .company{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;color:var(--text-bright);margin-bottom:6px}
+.exp-left .period{font-size:11px;color:var(--green);margin-bottom:4px}
+.exp-left .loc{font-size:11px;color:var(--text-dim)}
+.exp-role{font-size:11px;margin-top:10px;color:var(--cyan);border:1px solid #1a3a4a;padding:4px 10px;display:inline-block}
+.exp-right{padding:28px}
+.exp-right h3{font-family:'Syne',sans-serif;font-size:16px;font-weight:700;color:var(--text-bright);margin-bottom:16px}
+.exp-bullets{list-style:none;display:flex;flex-direction:column;gap:8px}
+.exp-bullets li{font-size:12px;color:var(--text);line-height:1.7;display:flex;gap:10px}
+.exp-bullets li::before{content:'▸';color:var(--green);flex-shrink:0;margin-top:2px}
+
+/* ══════════ ACHIEVEMENTS ══════════ */
+.ach-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border)}
+.ach-card{background:var(--card);padding:32px 24px;text-align:center;transition:background .2s}
+.ach-card:hover{background:var(--card2)}
+.ach-n{font-family:'Syne',sans-serif;font-size:52px;font-weight:800;color:var(--yellow);line-height:1;margin-bottom:8px}
+.ach-l{font-size:12px;color:var(--text);line-height:1.6}
+
+/* ══════════ CERTIFICATIONS ══════════ */
+.cert-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.cert-card{background:var(--card);border:1px solid var(--border);padding:22px;display:flex;gap:16px;align-items:flex-start;text-decoration:none;transition:all .2s;position:relative;overflow:hidden}
+.cert-card::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--green),var(--cyan));transform:scaleX(0);transition:transform .3s;transform-origin:left}
+.cert-card:hover::after{transform:scaleX(1)}
+.cert-card:hover{border-color:var(--border2);transform:translateY(-3px)}
+.cert-icon-box{width:46px;height:46px;display:flex;align-items:center;justify-content:center;font-size:22px;border:1px solid var(--border);flex-shrink:0;background:var(--surface)}
+.cert-info h4{font-size:13px;color:var(--text-bright);margin-bottom:4px;line-height:1.4}
+.cert-info p{font-size:11px;color:var(--text-dim)}
+.cert-badge{margin-top:8px;font-size:10px;padding:2px 9px;border:1px solid;display:inline-block;letter-spacing:.06em}
+.cert-badge.aws{color:var(--orange);border-color:#3a2010}
+.cert-badge.k8s{color:var(--cyan);border-color:#1a3a4a}
+.cert-badge.java{color:var(--red);border-color:#3a1010}
+.cert-badge.edu{color:var(--purple);border-color:#2a1a3a}
+
+/* ══════════ TERMINAL PLAYGROUND ══════════ */
+#terminal-section{background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.play-term{background:#050709;border:1px solid var(--border);box-shadow:0 0 100px rgba(61,220,132,.12),inset 0 0 80px rgba(0,0,0,.5)}
+.play-bar{display:flex;align-items:center;gap:12px;padding:12px 20px;background:var(--card);border-bottom:1px solid var(--border)}
+.play-title-txt{font-size:11px;color:var(--text-dim)}
+.play-hint-txt{margin-left:auto;font-size:10px;color:var(--green-dim);letter-spacing:.04em}
+.play-out{padding:20px 24px;height:360px;overflow-y:auto;font-size:12px;line-height:1.9}
+.play-out::-webkit-scrollbar{width:3px}
+.play-out::-webkit-scrollbar-thumb{background:var(--green-dim)}
+.o-block{margin-bottom:6px}
+.o-cmd{color:var(--text-bright)}
+.o-cmd::before{content:'cyril@devops:~$ ';color:var(--green)}
+.o-r{white-space:pre-wrap;word-break:break-all}
+.o-r.g{color:var(--green)}.o-r.c{color:var(--cyan)}.o-r.y{color:var(--yellow)}
+.o-r.r{color:var(--red)}.o-r.p{color:var(--purple)}.o-r.o{color:var(--orange)}
+.play-input-row{display:flex;align-items:center;gap:10px;padding:12px 24px;border-top:1px solid var(--border);background:#060810}
+.play-prompt{color:var(--green);flex-shrink:0;font-size:12px;user-select:none}
+.play-input{flex:1;background:transparent;border:none;outline:none;color:var(--text-bright);font-family:'JetBrains Mono',monospace;font-size:12px;caret-color:var(--green)}
+.sugg-row{display:flex;flex-wrap:wrap;gap:7px;padding:10px 24px;border-top:1px solid var(--border);background:#060810}
+.sugg{font-size:10px;padding:3px 10px;border:1px solid var(--border);color:var(--text-dim);cursor:pointer;transition:all .15s;letter-spacing:.04em}
+.sugg:hover{border-color:var(--cyan);color:var(--cyan)}
+
+/* ══════════ CONTACT ══════════ */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:start}
+.contact-left h3{font-family:'Syne',sans-serif;font-size:24px;font-weight:800;color:var(--text-bright);margin-bottom:14px;line-height:1.3}
+.contact-left p{font-size:12px;line-height:1.85;color:var(--text);margin-bottom:20px}
+.contact-items{display:flex;flex-direction:column;gap:10px}
+.ci{display:flex;align-items:center;gap:14px;padding:13px 16px;background:var(--card);border:1px solid var(--border);text-decoration:none;color:var(--text);transition:all .2s}
+.ci:hover{border-color:var(--green);color:var(--text-bright)}
+.ci-icon{font-size:16px;width:28px;text-align:center}
+.ci-label{font-size:10px;color:var(--text-dim);display:block;letter-spacing:.06em;text-transform:uppercase}
+.ci-val{font-size:12px;color:var(--text-bright)}
+
+/* ══════════ FOOTER ══════════ */
+footer{border-top:1px solid var(--border);padding:22px 52px;display:flex;justify-content:space-between;align-items:center;font-size:10px;color:var(--text-dim);letter-spacing:.06em}
+footer span{color:var(--green)}
+
+/* ══════════ FADE IN ══════════ */
+.fi{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.fi.vis{opacity:1;transform:translateY(0)}
+.fi.d1{transition-delay:.1s}.fi.d2{transition-delay:.2s}.fi.d3{transition-delay:.3s}
+
+/* ══════════ RESPONSIVE ══════════ */
+@media(max-width:900px){
+  #hero{grid-template-columns:1fr}
+  .hero-right{padding:0 28px 60px}
+  .projects-grid{grid-template-columns:1fr}
+  .exp-wrap{grid-template-columns:1fr}
+  .exp-left{border-right:none;border-bottom:1px solid var(--border)}
+  .ach-grid{grid-template-columns:1fr}
+  .cert-grid{grid-template-columns:1fr}
+  .contact-grid{grid-template-columns:1fr}
+  .wrap{padding:60px 24px}
+  nav{padding:12px 24px}
+  .nav-links{display:none}
+  .prof-bars{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">cyril<em>.p</em></div>
+  <div class="nav-links">
+    <a href="#stack">stack</a>
+    <a href="#projects">projects</a>
+    <a href="#experience">experience</a>
+    <a href="#terminal-section">terminal</a>
+    <a href="#contact">contact</a>
+  </div>
+  <a href="mailto:chandrucyril@gmail.com" class="nav-cta">hire me →</a>
+</nav>
+
+<!-- HERO -->
+<div id="hero">
+  <canvas id="bg"></canvas>
+  <div class="hero-left">
+    <div class="hero-status">open to work</div>
+    <h1 class="hero-name">CYRIL<br><em>P.</em></h1>
+    <div class="hero-role">DevOps &amp; Cloud Engineer</div>
+    <p class="hero-bio">2.6 years designing CI/CD pipelines, orchestrating containers, and managing multi-cloud infrastructure on AWS &amp; DigitalOcean. Based in Chennai, India — AWS Certified.</p>
+    <div class="stat-row">
+      <div class="stat-box"><div class="n">65<em style="font-size:20px;color:var(--green)">%</em></div><div class="l">cost saved</div></div>
+      <div class="stat-box"><div class="n">80<em style="font-size:20px;color:var(--green)">%</em></div><div class="l">faster deploys</div></div>
+      <div class="stat-box"><div class="n">9</div><div class="l">sites migrated</div></div>
+    </div>
+    <div class="hero-btns">
+      <a href="mailto:chandrucyril@gmail.com" class="btn btn-g">$ contact --me</a>
+      <a href="https://linkedin.com/in/cyrilchandru3012" target="_blank" class="btn btn-o">→ LinkedIn</a>
+      <a href="https://github.com/Cyril3012" target="_blank" class="btn btn-p">⌥ GitHub</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-terminal">
+      <div class="t-bar"><div class="t-dots"><span></span><span></span><span></span></div><div class="t-name">cyril@devops: ~ — bash</div></div>
+      <div class="t-body" id="ht"></div>
+    </div>
+  </div>
+</div>
+
+<!-- TECH STACK -->
+<div id="stack">
+<div class="wrap">
+  <div class="sec-hd fi"><span class="sec-num">01 /</span><h2 class="sec-title">tech<em>_stack</em></h2><div class="sec-line"></div></div>
+
+  <div class="stack-categories fi d1">
+
+    <!-- Cloud -->
+    <div class="stack-cat open">
+      <div class="stack-cat-header" onclick="toggleCat(this)">
+        <span class="stack-cat-icon">☁️</span>
+        <span class="stack-cat-name">Cloud & Infrastructure</span>
+        <span class="stack-cat-count">25 tools</span>
+        <span class="stack-cat-arrow">▶</span>
+      </div>
+      <div class="stack-cat-body">
+        <div class="skill-group">
+          <div class="skill-group-label">AWS Core Compute & Network</div>
+          <div class="tags">
+            <span class="tag hot">EC2</span><span class="tag hot">VPC</span><span class="tag hot">ALB / ELB</span><span class="tag hot">Auto Scaling Groups</span><span class="tag warm">NAT Gateway</span><span class="tag warm">NACL & Security Groups</span><span class="tag warm">Route 53</span><span class="tag">CloudFront</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-group-label">AWS Storage & Database</div>
+          <div class="tags">
+            <span class="tag hot">S3</span><span class="tag hot">RDS (MySQL / PostgreSQL)</span><span class="tag warm">EBS</span><span class="tag warm">Glacier</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-group-label">AWS Containers & Serverless</div>
+          <div class="tags">
+            <span class="tag hot">ECS</span><span class="tag hot">EKS</span><span class="tag warm">Lambda</span><span class="tag warm">ECR</span><span class="tag warm">Fargate</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-group-label">AWS DevOps & Security</div>
+          <div class="tags">
+            <span class="tag hot">IAM</span><span class="tag hot">CloudFormation</span><span class="tag warm">CodePipeline</span><span class="tag warm">CodeBuild</span><span class="tag warm">ACM</span><span class="tag warm">SES</span><span class="tag">CloudTrail</span><span class="tag">CloudWatch</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-group-label">DigitalOcean</div>
+          <div class="tags">
+            <span class="tag hot">Droplets</span><span class="tag hot">Spaces (S3-compatible)</span><span class="tag warm">CDN</span><span class="tag warm">Managed Databases</span><span class="tag warm">Firewalls</span><span class="tag">Load Balancers</span>
+          </div>
+        </div>
+        <div class="prof-bars">
+          <div class="pb"><span class="pb-label">AWS</span><div class="pb-track"><div class="pb-fill" style="width:85%"></div></div><span class="pb-val">85%</span></div>
+          <div class="pb"><span class="pb-label">DigitalOcean</span><div class="pb-track"><div class="pb-fill" style="width:75%"></div></div><span class="pb-val">75%</span></div>
+          <div class="pb"><span class="pb-label">Networking</span><div class="pb-track"><div class="pb-fill" style="width:80%"></div></div><span class="pb-val">80%</span></div>
+          <div class="pb"><span class="pb-label">IaC (CloudFormation)</span><div class="pb-track"><div class="pb-fill" style="width:70%"></div></div><span class="pb-val">70%</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CI/CD -->
+    <div class="stack-cat">
+      <div class="stack-cat-header" onclick="toggleCat(this)">
+        <span class="stack-cat-icon">🔁</span>
+        <span class="stack-cat-name">CI/CD & Automation</span>
+        <span class="stack-cat-count">14 tools</span>
+        <span class="stack-cat-arrow">▶</span>
+      </div>
+      <div class="stack-cat-body">
+        <div class="skill-group">
+          <div class="skill-group-label">Pipeline Orchestration</div>
+          <div class="tags">
+            <span class="tag hot">Jenkins</span><span class="tag hot">GitHub Actions</span><span class="tag warm">CodePipeline</span><span class="tag warm">Webhooks</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-group-label">Build & Quality</div>
+          <div class="tags">
+            <span class="tag hot">Maven</span><span class="tag hot">SonarQube</span><span class="tag warm">JUnit</span><span class="tag warm">Nexus Artifactory</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-group-label">Scripting & Scheduling</div>
+          <div class="tags">
+            <span class="tag hot">Bash / Shell</span><span class="tag hot">PowerShell</span><span class="tag warm">Cron</span><span class="tag warm">Windows Task Scheduler</span><span class="tag">Python Scripts</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-group-label">Deployment Strategies</div>
+          <div class="tags">
+            <span class="tag hot">Rollback Strategy</span><span class="tag warm">Blue-Green</span><span class="tag warm">Rolling Updates</span><span class="tag">Canary</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Containers -->
+    <div class="stack-cat">
+      <div class="stack-cat-header" onclick="toggleCat(this)">
+        <span class="stack-cat-icon">🐳</span>
+        <span class="stack-cat-name">Containers & Orchestration</span>
+        <span class="stack-cat-count">8 tools</span>
+        <span class="stack-cat-arrow">▶</span>
+      </div>
+      <div class="stack-cat-body">
+        <div class="skill-group">
+          <div class="skill-group-label">Containerization</div>
+          <div class="tags">
+            <span class="tag hot">Docker</span><span class="tag hot">Docker Compose</span><span class="tag warm">Dockerfile best practices</span><span class="tag warm">Multi-stage builds</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-group-label">Orchestration</div>
+          <div class="tags">
+            <span class="tag hot">Kubernetes (K8s)</span><span class="tag hot">Helm Charts</span><span class="tag warm">kubectl</span><span class="tag warm">Namespaces</span><span class="tag warm">ConfigMaps & Secrets</span><span class="tag">Ingress Controllers</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-group-label">Managed K8s</div>
+          <div class="tags">
+            <span class="tag hot">AWS EKS</span><span class="tag warm">AWS ECS Fargate</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Monitoring -->
+    <div class="stack-cat">
+      <div class="stack-cat-header" onclick="toggleCat(this)">
+        <span class="stack-cat-icon">📊</span>
+        <span class="stack-cat-name">Monitoring, Logging & Observability</span>
+        <span class="stack-cat-count">10 tools</span>
+        <span class="stack-cat-arrow">▶</span>
+      </div>
+      <div class="stack-cat-body">
+        <div class="skill-group">
+          <div class="skill-group-label">Metrics & Dashboards</div>
+          <div class="tags">
+            <span class="tag hot">Prometheus</span><span class="tag hot">Grafana</span><span class="tag hot">CloudWatch Metrics</span><span class="tag warm">Alertmanager</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-group-label">Logging</div>
+          <div class="tags">
+            <span class="tag hot">CloudWatch Logs</span><span class="tag hot">Log Rotation (logrotate)</span><span class="tag warm">Journald</span><span class="tag warm">rsyslog</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-group-label">Custom Monitoring</div>
+          <div class="tags">
+            <span class="tag hot">Urakata (Built — SSH-based agentless)</span><span class="tag warm">CPU/RAM/Disk tracking</span><span class="tag warm">Service uptime checks</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-group-label">Backup & Recovery</div>
+          <div class="tags">
+            <span class="tag hot">RClone (multi-cloud)</span><span class="tag hot">Automated backup scripts</span><span class="tag warm">Disaster Recovery planning</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Linux & OS -->
+    <div class="stack-cat">
+      <div class="stack-cat-header" onclick="toggleCat(this)">
+        <span class="stack-cat-icon">🐧</span>
+        <span class="stack-cat-name">Linux Administration & OS</span>
+        <span class="stack-cat-count">12 tools</span>
+        <span class="stack-cat-arrow">▶</span>
+      </div>
+      <div class="stack-cat-body">
+        <div class="skill-group">
+          <div class="skill-group-label">Distributions</div>
+          <div class="tags">
+            <span class="tag hot">Ubuntu Server</span><span class="tag hot">Amazon Linux 2/2023</span><span class="tag warm">CentOS / RHEL</span><span class="tag warm">Debian</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-group-label">Administration</div>
+          <div class="tags">
+            <span class="tag hot">Systemd services</span><span class="tag hot">User & Permission mgmt</span><span class="tag hot">SSH key management</span><span class="tag warm">Firewall (ufw/iptables)</span><span class="tag warm">Cron scheduling</span><span class="tag warm">Package mgmt (apt/yum)</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-group-label">Web Servers</div>
+          <div class="tags">
+            <span class="tag hot">Nginx</span><span class="tag hot">Apache</span><span class="tag warm">SSL/TLS (Let's Encrypt)</span><span class="tag warm">Reverse proxy config</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-group-label">Windows Server</div>
+          <div class="tags">
+            <span class="tag warm">Windows Server 2016/2019</span><span class="tag warm">IIS</span><span class="tag warm">PowerShell remoting</span><span class="tag">Task Scheduler</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dev & DB -->
+    <div class="stack-cat">
+      <div class="stack-cat-header" onclick="toggleCat(this)">
+        <span class="stack-cat-icon">💻</span>
+        <span class="stack-cat-name">Development, Databases & Tooling</span>
+        <span class="stack-cat-count">18 tools</span>
+        <span class="stack-cat-arrow">▶</span>
+      </div>
+      <div class="stack-cat-body">
+        <div class="skill-group">
+          <div class="skill-group-label">Backend Development</div>
+          <div class="tags">
+            <span class="tag hot">Java</span><span class="tag hot">Spring Boot</span><span class="tag hot">REST APIs</span><span class="tag warm">Spring Security</span><span class="tag warm">Spring JPA / Hibernate</span><span class="tag warm">Spring Cloud Config</span><span class="tag warm">Spring Gateway</span><span class="tag">Thymeleaf</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-group-label">Scripting & Programming</div>
+          <div class="tags">
+            <span class="tag hot">Python</span><span class="tag hot">Bash</span><span class="tag warm">PowerShell</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-group-label">Databases</div>
+          <div class="tags">
+            <span class="tag hot">MySQL</span><span class="tag hot">PostgreSQL</span><span class="tag warm">MS SQL Server</span><span class="tag warm">AWS RDS</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-group-label">Version Control & Collaboration</div>
+          <div class="tags">
+            <span class="tag hot">Git</span><span class="tag hot">GitHub</span><span class="tag warm">GitLab</span><span class="tag warm">Jira</span><span class="tag warm">Confluence</span><span class="tag warm">Slack (integrations)</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-group-label">Security & Networking</div>
+          <div class="tags">
+            <span class="tag hot">RBAC</span><span class="tag hot">IAM Policies</span><span class="tag warm">VPN (on-prem)</span><span class="tag warm">SSL/TLS</span><span class="tag warm">DNS management</span><span class="tag">SMTP / Mail server</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /stack-categories -->
+</div>
+</div>
+
+<!-- PROJECTS (FLIP CARDS) -->
+<div id="projects" style="background:linear-gradient(180deg,transparent,rgba(61,220,132,.025),transparent)">
+<div class="wrap">
+  <div class="sec-hd fi"><span class="sec-num">02 /</span><h2 class="sec-title">key<em>_projects</em></h2><div class="sec-line"></div></div>
+  <p class="fi" style="font-size:12px;color:var(--text-dim);margin-top:-32px;margin-bottom:36px;">Hover or click a card to reveal the skills earned on each project →</p>
+
+  <div class="projects-grid fi d1">
+
+    <!-- YOGA -->
+    <div class="flip-card" id="fc0">
+      <div class="flip-inner">
+        <div class="flip-front">
+          <div class="proj-env aws">☁️ AWS → DigitalOcean Migration</div>
+          <h3>Yoga — Web App Migration</h3>
+          <p>Maintained 9 LAMP-based PHP–MySQL applications on AWS. Led full migration to DigitalOcean Droplets and Spaces using RClone, automated backups, and DNS/mail server remapping — cutting costs by 65%.</p>
+          <div class="flip-hint">Click to flip — see skills earned</div>
+        </div>
+        <div class="flip-back">
+          <div class="flip-back-title">Skills earned on <span>Yoga</span></div>
+          <div class="back-skills">
+            <span class="back-tag o">AWS EC2</span><span class="back-tag o">AWS S3</span><span class="back-tag o">ALB</span><span class="back-tag o">CloudFront</span><span class="back-tag o">Route 53</span><span class="back-tag o">ACM (SSL)</span><span class="back-tag o">CloudWatch</span>
+            <span class="back-tag c">DigitalOcean Droplets</span><span class="back-tag c">Spaces (Object Storage)</span><span class="back-tag c">CDN</span><span class="back-tag c">Firewalls</span>
+            <span class="back-tag g">RClone (Multi-cloud sync)</span><span class="back-tag g">Bash scripting</span><span class="back-tag g">Automated backups</span><span class="back-tag g">Cron scheduling</span>
+            <span class="back-tag y">LAMP stack</span><span class="back-tag y">PHP / MySQL</span><span class="back-tag y">Nginx / Apache</span><span class="back-tag y">DNS management</span><span class="back-tag y">Mail server config</span>
+          </div>
+          <div class="back-click">Click again to flip back</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CHRYSALIS -->
+    <div class="flip-card" id="fc1">
+      <div class="flip-inner">
+        <div class="flip-front">
+          <div class="proj-env onprem">🏠 On-Prem VPN Environment</div>
+          <h3>Chrysalis — CI/CD Pipeline</h3>
+          <p>Implemented Jenkins-based CI/CD for Microservice Deployment in a VPN-secured on-prem environment. Automated database and file backups, improving deployment consistency and disaster-recovery reliability.</p>
+          <div class="flip-hint">Click to flip — see skills earned</div>
+        </div>
+        <div class="flip-back">
+          <div class="flip-back-title">Skills earned on <span>Chrysalis</span></div>
+          <div class="back-skills">
+            <span class="back-tag g">Jenkins pipelines</span><span class="back-tag g">CI/CD design</span><span class="back-tag g">Rollback strategy</span><span class="back-tag g">GitHub Webhooks</span>
+            <span class="back-tag y">Windows Server</span><span class="back-tag y">IIS</span><span class="back-tag y">PowerShell automation</span><span class="back-tag y">Windows Task Scheduler</span>
+            <span class="back-tag r">Java Spring Boot</span><span class="back-tag r">Maven build</span><span class="back-tag r">SonarQube quality gate</span><span class="back-tag r">Microservices architecture</span>
+            <span class="back-tag c">VPN (on-prem networking)</span><span class="back-tag c">SSH key management</span>
+            <span class="back-tag p">Automated DB backups</span><span class="back-tag p">Disaster recovery planning</span><span class="back-tag p">Log rotation</span>
+          </div>
+          <div class="back-click">Click again to flip back</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- URAKATA -->
+    <div class="flip-card" id="fc2">
+      <div class="flip-inner">
+        <div class="flip-front">
+          <div class="proj-env tool">🔧 Internal DevOps Tool</div>
+          <h3>Urakata — Monitoring App</h3>
+          <p>Developed a secure agentless monitoring application in Java (Spring Boot + SSH) to track CPU, RAM, Disk, service uptime and logging — eliminated dependency on paid monitoring tools entirely.</p>
+          <div class="flip-hint">Click to flip — see skills earned</div>
+        </div>
+        <div class="flip-back">
+          <div class="flip-back-title">Skills earned on <span>Urakata</span></div>
+          <div class="back-skills">
+            <span class="back-tag r">Java Spring Boot</span><span class="back-tag r">Spring Security</span><span class="back-tag r">Spring JPA</span><span class="back-tag r">REST APIs</span><span class="back-tag r">Thymeleaf (UI)</span>
+            <span class="back-tag g">SSH (JSch / SSHJ)</span><span class="back-tag g">Agentless monitoring</span><span class="back-tag g">CPU / RAM / Disk metrics</span><span class="back-tag g">Service uptime checks</span>
+            <span class="back-tag c">Linux administration</span><span class="back-tag c">Remote command exec</span><span class="back-tag c">Systemd service monitoring</span>
+            <span class="back-tag y">Prometheus exporters</span><span class="back-tag y">Grafana dashboards</span><span class="back-tag y">Custom alerting logic</span>
+            <span class="back-tag p">RBAC (role-based access)</span><span class="back-tag p">Session management</span>
+          </div>
+          <div class="back-click">Click again to flip back</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- GLIM -->
+    <div class="flip-card" id="fc3">
+      <div class="flip-inner">
+        <div class="flip-front">
+          <div class="proj-env hybrid">⚡ AWS + DigitalOcean Hybrid</div>
+          <h3>GLIM — Microservices Platform</h3>
+          <p>Configured and managed EC2 environments integrated with RDS. Automated deployment of microservices and micro-frontends via Jenkins pipelines. Strengthened security through VPC and firewall configurations.</p>
+          <div class="flip-hint">Click to flip — see skills earned</div>
+        </div>
+        <div class="flip-back">
+          <div class="flip-back-title">Skills earned on <span>GLIM</span></div>
+          <div class="back-skills">
+            <span class="back-tag o">AWS EC2 (multi-instance)</span><span class="back-tag o">AWS RDS (MySQL)</span><span class="back-tag o">VPC design</span><span class="back-tag o">Security Groups</span><span class="back-tag o">IAM roles & policies</span>
+            <span class="back-tag c">DigitalOcean Firewalls</span><span class="back-tag c">Load balancing</span>
+            <span class="back-tag g">Jenkins CI/CD</span><span class="back-tag g">Docker containerization</span><span class="back-tag g">Helm Charts</span><span class="back-tag g">Micro-frontend deployments</span>
+            <span class="back-tag y">Linux admin (on-prem)</span><span class="back-tag y">Shell scripting</span><span class="back-tag y">Environment monitoring</span>
+            <span class="back-tag r">Spring Boot microservices</span><span class="back-tag r">CRUD & work-order APIs</span>
+          </div>
+          <div class="back-click">Click again to flip back</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</div>
+
+<!-- EXPERIENCE -->
+<div id="experience">
+<div class="wrap">
+  <div class="sec-hd fi"><span class="sec-num">03 /</span><h2 class="sec-title">work<em>_history</em></h2><div class="sec-line"></div></div>
+
+  <!-- Role 2: DevOps & Java Engineer -->
+  <div class="exp-wrap fi d1" style="margin-bottom:20px">
+    <div class="exp-left">
+      <div class="company">Emphatic Sense Technology</div>
+      <div class="period">Jul 2023 – Oct 2025</div>
+      <div class="loc">📍 Chennai, India</div>
+      <div class="exp-role">DevOps &amp; Java Engineer</div>
+      <div style="margin-top:10px;font-size:10px;color:var(--text-dim);line-height:1.6">Promoted from backend trainee to full DevOps &amp; development ownership</div>
+    </div>
+    <div class="exp-right">
+      <h3>DevOps — CI/CD, Cloud &amp; Infrastructure</h3>
+      <ul class="exp-bullets" style="margin-bottom:18px">
+        <li>Designed CI/CD pipelines with rollback mechanisms — cut deployment downtime from 10 min to 1 min across Windows &amp; Linux environments.</li>
+        <li>Led lift-and-shift migration of 9 production sites AWS → DigitalOcean as sole DevOps engineer — 65% cost reduction.</li>
+        <li>Automated log rotation, backup scheduling, and alerting via Bash/Shell scripts for zero-touch ops.</li>
+        <li>Built Urakata — agentless SSH-based monitoring tool replacing paid monitoring services entirely.</li>
+        <li>Implemented zero data loss multi-cloud DR using RClone across AWS S3 and DigitalOcean Spaces.</li>
+        <li>Built and maintained secure cloud + on-prem infrastructure with VPC, IAM, firewall hardening.</li>
+      </ul>
+      <h3>Java Development — Backend Features</h3>
+      <ul class="exp-bullets">
+        <li>Implemented <strong style="color:var(--cyan)">Authentication &amp; Authorization</strong> — Spring Security with JWT tokens, session management, and role-based access control (RBAC).</li>
+        <li>Built dynamic <strong style="color:var(--cyan)">Form Creation</strong> modules — configurable input forms with server-side validation using Spring Boot &amp; Thymeleaf.</li>
+        <li>Developed <strong style="color:var(--cyan)">Work Order Management</strong> — full lifecycle CRUD: creation, assignment, status tracking, and audit logs.</li>
+        <li>Created real-time <strong style="color:var(--cyan)">Dashboards</strong> — aggregated data views using JPA queries, role-filtered metrics, and responsive Thymeleaf layouts.</li>
+        <li>Automated <strong style="color:var(--cyan)">Mail Reports</strong> — scheduled email reports via Spring Scheduler + AWS SES with HTML templates.</li>
+        <li>Wrote <strong style="color:var(--cyan)">Stored Procedures</strong> in MySQL for complex report queries — optimised execution time and reduced redundant application-layer processing.</li>
+        <li>Performed critical production bug fixes and code reviews in Agile/Scrum sprints.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Role 1: Backend Trainee -->
+  <div class="exp-wrap fi d2">
+    <div class="exp-left">
+      <div class="company">Emphatic Sense Technology</div>
+      <div class="period">May 2023 – Jun 2023</div>
+      <div class="loc">📍 Chennai, India</div>
+      <div class="exp-role" style="color:var(--yellow);border-color:#3a3010">Backend Trainee</div>
+    </div>
+    <div class="exp-right">
+      <h3>Backend Training — Java, Spring Boot &amp; MySQL</h3>
+      <ul class="exp-bullets">
+        <li>Trained intensively in <strong style="color:var(--yellow)">Core Java</strong> — OOP principles, collections, exception handling, and multithreading fundamentals.</li>
+        <li>Built CRUD applications using <strong style="color:var(--yellow)">Spring Boot</strong> — REST APIs, dependency injection, and application configuration.</li>
+        <li>Learned <strong style="color:var(--yellow)">MySQL database design</strong> — normalisation, ER modelling, relationships (1:1, 1:N, M:N), and indexing strategies.</li>
+        <li>Practised JPA/Hibernate for ORM — entity mapping, JPQL queries, and transaction management.</li>
+        <li>Developed foundational understanding of MVC architecture and layered application design patterns.</li>
+      </ul>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<!-- ACHIEVEMENTS -->
+<div style="background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+<div class="wrap">
+  <div class="sec-hd fi"><span class="sec-num">04 /</span><h2 class="sec-title">key<em>_achievements</em></h2><div class="sec-line"></div></div>
+  <div class="ach-grid fi d1">
+    <div class="ach-card">
+      <div class="ach-n">65%</div>
+      <div class="ach-l">Cloud cost reduction — migrated 9-site AWS infrastructure to DigitalOcean with automated backup workflows</div>
+    </div>
+    <div class="ach-card">
+      <div class="ach-n">80%</div>
+      <div class="ach-l">Faster deployments — Jenkins + PowerShell pipelines cut downtime from 10 minutes to 1 minute</div>
+    </div>
+    <div class="ach-card">
+      <div class="ach-n">0</div>
+      <div class="ach-l">Data loss across all migrations — RClone-based multi-cloud disaster recovery with automated verification</div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- CERTIFICATIONS -->
+<div>
+<div class="wrap">
+  <div class="sec-hd fi"><span class="sec-num">05 /</span><h2 class="sec-title">certifications</h2><div class="sec-line"></div></div>
+  <div class="cert-grid fi d1">
+    <a href="https://aws.amazon.com/certification/certified-cloud-practitioner/" target="_blank" class="cert-card">
+      <div class="cert-icon-box">☁️</div>
+      <div class="cert-info">
+        <h4>AWS Certified Cloud Practitioner</h4>
+        <p>Amazon Web Services</p>
+        <span class="cert-badge aws">CLF-C02 · Verified ↗</span>
+      </div>
+    </a>
+    <a href="https://kodekloud.com/" target="_blank" class="cert-card">
+      <div class="cert-icon-box">⚙️</div>
+      <div class="cert-info">
+        <h4>Kubernetes Certification</h4>
+        <p>CodeCloud — Hands-on Labs</p>
+        <span class="cert-badge k8s">K8s · Hands-on ↗</span>
+      </div>
+    </a>
+    <a href="https://www.udemy.com/course/java-the-complete-java-developer-course/" target="_blank" class="cert-card">
+      <div class="cert-icon-box">☕</div>
+      <div class="cert-info">
+        <h4>Java Programming</h4>
+        <p>Udemy</p>
+        <span class="cert-badge java">Completed ↗</span>
+      </div>
+    </a>
+  </div>
+</div>
+</div>
+
+<!-- EDUCATION -->
+<div style="background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+<div class="wrap">
+  <div class="sec-hd fi"><span class="sec-num">06 /</span><h2 class="sec-title">education</h2><div class="sec-line"></div></div>
+  <div class="cert-grid fi d1">
+    <div class="cert-card" style="cursor:default">
+      <div class="cert-icon-box" style="font-size:26px">🎓</div>
+      <div class="cert-info">
+        <h4>Master of Computer Applications (MCA)</h4>
+        <p>SRM Institute of Science &amp; Technology, Chennai</p>
+        <p style="margin-top:4px;color:var(--text)">2021 – 2023</p>
+        <span class="cert-badge edu">CGPA: 8.6 / 10</span>
+      </div>
+    </div>
+    <div class="cert-card" style="cursor:default">
+      <div class="cert-icon-box" style="font-size:26px">📐</div>
+      <div class="cert-info">
+        <h4>B.Sc. Mathematics</h4>
+        <p>St. Joseph's College, Trichy</p>
+        <p style="margin-top:4px;color:var(--text)">2018 – 2021</p>
+        <span class="cert-badge edu">CGPA: 7.9 / 10</span>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- TERMINAL PLAYGROUND -->
+<div id="terminal-section">
+<div class="wrap">
+  <div class="sec-hd fi"><span class="sec-num">07 /</span><h2 class="sec-title">terminal<em>_playground</em></h2><div class="sec-line"></div></div>
+  <div class="play-term fi d1">
+    <div class="play-bar">
+      <div class="t-dots"><span></span><span></span><span></span></div>
+      <span class="play-title-txt">cyril@devops:~</span>
+      <span class="play-hint-txt">try: help · skills · projects · git log · df -h · ping aws</span>
+    </div>
+    <div class="play-out" id="po"></div>
+    <div class="play-input-row">
+      <span class="play-prompt">cyril@devops:~$</span>
+      <input class="play-input" id="pi" type="text" autocomplete="off" spellcheck="false" placeholder="type a command...">
+    </div>
+    <div class="sugg-row">
+      <span class="sugg" onclick="rc('help')">help</span>
+      <span class="sugg" onclick="rc('whoami')">whoami</span>
+      <span class="sugg" onclick="rc('skills')">skills</span>
+      <span class="sugg" onclick="rc('projects')">projects</span>
+      <span class="sugg" onclick="rc('git log')">git log</span>
+      <span class="sugg" onclick="rc('achievements')">achievements</span>
+      <span class="sugg" onclick="rc('cat about.txt')">cat about.txt</span>
+      <span class="sugg" onclick="rc('ps aux')">ps aux</span>
+      <span class="sugg" onclick="rc('df -h')">df -h</span>
+      <span class="sugg" onclick="rc('kubectl get pods')">kubectl get pods</span>
+      <span class="sugg" onclick="rc('docker ps')">docker ps</span>
+      <span class="sugg" onclick="rc('uptime')">uptime</span>
+      <span class="sugg" onclick="rc('contact')">contact</span>
+      <span class="sugg" onclick="rc('certifications')">certifications</span>
+      <span class="sugg" onclick="rc('clear')">clear</span>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- CONTACT -->
+<div id="contact" style="background:var(--surface);border-top:1px solid var(--border)">
+<div class="wrap">
+  <div class="sec-hd fi"><span class="sec-num">08 /</span><h2 class="sec-title">get<em>_in_touch</em></h2><div class="sec-line"></div></div>
+  <div class="contact-grid fi d1">
+    <div class="contact-left">
+      <h3>Let's build reliable infrastructure together.</h3>
+      <p>Open to DevOps Engineer, Cloud Engineer, and SRE roles. I bring hands-on end-to-end ownership — from pipeline design to production monitoring.</p>
+      <div class="tags">
+        <span class="tag hot">Available immediately</span>
+        <span class="tag warm">Open to relocation</span>
+        <span class="tag">Remote friendly</span>
+      </div>
+    </div>
+    <div class="contact-items">
+      <a href="mailto:chandrucyril@gmail.com" class="ci">
+        <span class="ci-icon">✉️</span>
+        <div><span class="ci-label">Email</span><span class="ci-val">chandrucyril@gmail.com</span></div>
+      </a>
+      <a href="tel:+918098036257" class="ci">
+        <span class="ci-icon">📱</span>
+        <div><span class="ci-label">Phone</span><span class="ci-val">+91 80980 36257</span></div>
+      </a>
+      <a href="https://linkedin.com/in/cyrilchandru3012" target="_blank" class="ci">
+        <span class="ci-icon">💼</span>
+        <div><span class="ci-label">LinkedIn</span><span class="ci-val">linkedin.com/in/cyrilchandru3012</span></div>
+      </a>
+      <a href="https://github.com/Cyril3012" target="_blank" class="ci">
+        <span class="ci-icon">🐙</span>
+        <div><span class="ci-label">GitHub</span><span class="ci-val">github.com/Cyril3012</span></div>
+      </a>
+    </div>
+  </div>
+</div>
+</div>
+
+<footer>
+  <span>cyril p</span> &nbsp;·&nbsp; devops engineer &nbsp;·&nbsp; chennai, india
+  <span style="color:var(--text-dim)">built with passion &amp; ☁️ · 2025</span>
+</footer>
+
+<script>
+/* ══ MATRIX BG ══ */
+const cv=document.getElementById('bg'),cx=cv.getContext('2d');
+function rsz(){cv.width=cv.offsetWidth;cv.height=cv.offsetHeight}rsz();
+const fs=13,chars='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%&<>/\\[]{}';
+let cols,drops;
+function init(){cols=Math.floor(cv.width/fs);drops=Array(cols).fill(1)}init();
+window.addEventListener('resize',()=>{rsz();init()});
+setInterval(()=>{
+  cx.fillStyle='rgba(7,9,15,.05)';cx.fillRect(0,0,cv.width,cv.height);
+  cx.fillStyle='#3ddc84';cx.font=fs+'px JetBrains Mono,monospace';
+  for(let i=0;i<drops.length;i++){
+    cx.fillText(chars[Math.floor(Math.random()*chars.length)],i*fs,drops[i]*fs);
+    if(drops[i]*fs>cv.height&&Math.random()>.975)drops[i]=0;
+    drops[i]++;
+  }
+},55);
+
+/* ══ HERO TYPEWRITER ══ */
+const hl=[
+  {p:1,cmd:'cat profile.yml'},
+  {p:0,t:'name:       Cyril P',c:'c'},{p:0,t:'role:       DevOps & Cloud Engineer',c:'c'},
+  {p:0,t:'experience: 2.6 years',c:'c'},{p:0,t:'location:   Chennai, India',c:'c'},
+  {p:0,t:'status:     ✅ available for hire',c:'g'},
+  {p:1,cmd:'kubectl get pods -n skills',d:500},
+  {p:0,t:'NAME                    STATUS   READY',c:'y'},
+  {p:0,t:'jenkins-pipeline        Running  ✓',c:'g'},{p:0,t:'docker-kubernetes       Running  ✓',c:'g'},
+  {p:0,t:'aws-cloud-infra         Running  ✓',c:'g'},{p:0,t:'prometheus-grafana      Running  ✓',c:'g'},
+  {p:0,t:'spring-boot-apps        Running  ✓',c:'g'},
+  {p:1,cmd:'echo "65% cost saved | 80% faster deploys | 0 data loss"',d:600},
+  {p:0,t:'65% cost saved | 80% faster deploys | 0 data loss',c:'g'},
+];
+const ht=document.getElementById('ht');let hi=0;
+function th(){
+  if(hi>=hl.length)return;const l=hl[hi++];
+  const d=document.createElement('div');d.className='tl';
+  if(l.p){d.innerHTML=`<span class="tp">cyril@devops:~$</span><span class="tc"> ${l.cmd}</span>`}
+  else{d.innerHTML=`<span class="to ${l.c||''}">${l.t}</span>`}
+  ht.appendChild(d);ht.scrollTop=ht.scrollHeight;
+  setTimeout(th,l.d||70);
+}
+setTimeout(th,900);
+
+/* ══ STACK ACCORDION ══ */
+function toggleCat(hdr){
+  const cat=hdr.parentElement;
+  cat.classList.toggle('open');
+}
+
+/* ══ TERMINAL ══ */
+const po=document.getElementById('po'),pi=document.getElementById('pi');
+const hist=[];let hidx=-1;
+const cmds={
+  help:()=>[
+    {t:'Available commands:',c:'y'},
+    {t:'  whoami            about Cyril',c:'c'},{t:'  skills            full tech stack',c:'c'},
+    {t:'  projects          key projects',c:'c'},{t:'  achievements      key numbers',c:'c'},
+    {t:'  certifications    certs & education',c:'c'},{t:'  contact           get in touch',c:'c'},
+    {t:'  cat about.txt     full bio',c:'c'},{t:'  git log           work history',c:'c'},
+    {t:'  ps aux            running processes',c:'c'},{t:'  df -h             disk / project usage',c:'c'},
+    {t:'  kubectl get pods  k8s skill pods',c:'c'},{t:'  docker ps         running containers',c:'c'},
+    {t:'  uptime            experience stats',c:'c'},{t:'  uname -a          system info',c:'c'},
+    {t:'  ping aws          cloud connectivity',c:'c'},{t:'  clear             clear terminal',c:'c'},
+  ],
+  whoami:()=>[
+    {t:'Cyril P — DevOps & Cloud Engineer',c:'g'},
+    {t:'Experience : 2.6 years',c:''},{t:'Location   : Chennai, India',c:''},
+    {t:'Email      : chandrucyril@gmail.com',c:''},{t:'LinkedIn   : linkedin.com/in/cyrilchandru3012',c:''},
+    {t:'GitHub     : github.com/Cyril3012',c:''},{t:'Cert       : AWS Certified Cloud Practitioner (CLF-C02)',c:''},
+  ],
+  skills:()=>[
+    {t:'── Cloud ───────────────────────────────────────────────',c:'y'},
+    {t:'  AWS: EC2, S3, VPC, ALB, ASG, ECS, EKS, RDS, Lambda,',c:''},
+    {t:'       CloudFormation, IAM, Route53, CloudFront, SES',c:''},
+    {t:'  DO:  Droplets, Spaces, CDN, Managed DBs, Firewalls',c:''},
+    {t:'── CI/CD ───────────────────────────────────────────────',c:'y'},
+    {t:'  Jenkins, GitHub Actions, Maven, SonarQube, Rollback',c:''},
+    {t:'── Containers ──────────────────────────────────────────',c:'y'},
+    {t:'  Docker, Docker Compose, Kubernetes, Helm, EKS, ECS',c:''},
+    {t:'── Monitoring ──────────────────────────────────────────',c:'y'},
+    {t:'  Prometheus, Grafana, CloudWatch, Alertmanager, RClone',c:''},
+    {t:'── Linux / OS ──────────────────────────────────────────',c:'y'},
+    {t:'  Ubuntu, Amazon Linux, Nginx, Apache, Systemd, SSH',c:''},
+    {t:'── Dev / Scripting ─────────────────────────────────────',c:'y'},
+    {t:'  Java, Spring Boot, Python, Bash, PowerShell, REST',c:''},
+    {t:'── Databases ───────────────────────────────────────────',c:'y'},
+    {t:'  MySQL, PostgreSQL, MS SQL Server, AWS RDS',c:''},
+  ],
+  projects:()=>[
+    {t:'[1] Yoga         AWS→DO migration (9 sites, -65% cost)',c:'o'},
+    {t:'[2] Chrysalis    Jenkins CI/CD on-prem VPN environment',c:'c'},
+    {t:'[3] Urakata      Agentless SSH monitoring tool (Java)',c:'p'},
+    {t:'[4] GLIM         AWS+DO microservices + RDS platform',c:'y'},
+  ],
+  achievements:()=>[
+    {t:'🏆 65% Cost Reduction  — 9-site AWS → DigitalOcean',c:'y'},
+    {t:'⚡ 80% Faster Deploys  — downtime: 10min → 1min',c:'y'},
+    {t:'🛡️  Zero Data Loss      — RClone multi-cloud DR',c:'y'},
+  ],
+  certifications:()=>[
+    {t:'[1] AWS Certified Cloud Practitioner (CLF-C02)',c:'o'},
+    {t:'    → https://aws.amazon.com/certification/',c:''},
+    {t:'[2] Kubernetes Certification — CodeCloud',c:'c'},
+    {t:'[3] Java Programming — Udemy',c:'r'},
+    {t:'[4] MCA CGPA 8.6 — SRM Institute, Chennai',c:'p'},
+    {t:'[5] B.Sc Mathematics 7.9 — St. Joseph\'s, Trichy',c:'p'},
+  ],
+  contact:()=>[
+    {t:'Email   : chandrucyril@gmail.com',c:'g'},
+    {t:'Phone   : +91 80980 36257',c:'g'},
+    {t:'GitHub  : https://github.com/Cyril3012',c:'c'},
+    {t:'LinkedIn: https://linkedin.com/in/cyrilchandru3012',c:'c'},
+  ],
+  uptime:()=>[{t:'2 years 6 months | avg-load: 65% saved | deploy-downtime: 1min | data-loss: 0',c:'g'}],
+  'cat about.txt':()=>[
+    {t:'DevOps Engineer with 2.6 years designing CI/CD pipelines',c:''},
+    {t:'and managing AWS & DigitalOcean cloud infrastructure.',c:''},
+    {t:'Skilled in Linux admin, Jenkins, GitHub Actions, Docker,',c:''},
+    {t:'and Kubernetes. Achieved 70% deployment downtime reduction',c:''},
+    {t:'and 65% cloud cost optimization as sole DevOps engineer.',c:''},
+    {t:'AWS Certified Cloud Practitioner (CLF-C02). 🏆',c:'g'},
+  ],
+  'uname -a':()=>[{t:'Linux devops-server 5.15.0-aws #1 SMP x86_64 GNU/Linux | Chennai/India',c:'g'}],
+  'git log':()=>[
+    {t:'commit a3f9d21 (HEAD) Jun 2023 – Oct 2025',c:'y'},
+    {t:'  feat: migrate 9 AWS sites → DigitalOcean (-65% cost)',c:''},
+    {t:'  ci: jenkins rollback pipeline — downtime 10min→1min',c:''},
+    {t:'  tool: build Urakata agentless SSH monitoring app',c:''},
+    {t:'  infra: RClone multi-cloud DR — zero data loss',c:''},
+    {t:'  devops: automate log rotation + backup scheduling',c:''},
+    {t:'  java: Spring Boot microservices RBAC + work orders',c:''},
+  ],
+  'ps aux':()=>[
+    {t:'USER     PID  %CPU  COMMAND',c:'y'},
+    {t:'cyril   1001   2.4  jenkins --pipeline production',c:''},
+    {t:'cyril   1002   1.8  docker-compose up -d',c:''},
+    {t:'cyril   1003   0.9  kubectl apply -f k8s/deployment.yml',c:''},
+    {t:'cyril   1004   0.7  prometheus --config.file=prom.yml',c:''},
+    {t:'cyril   1005   0.4  grafana-server --config=grafana.ini',c:''},
+    {t:'cyril   1006   0.2  rclone sync s3:backup do:backup',c:''},
+  ],
+  'df -h':()=>[
+    {t:'Filesystem         Size   Used  Avail  Use%  Mounted on',c:'y'},
+    {t:'/dev/aws-old        9TB    65%   3.1T   65%   /old-infra',c:'r'},
+    {t:'/dev/digitalocean   9TB    20%   7.2T   20%   /new-infra ✓',c:'g'},
+    {t:'/dev/projects       4      4     0     100%   /projects (all delivered)',c:'g'},
+    {t:'/dev/skills         ∞      68%   ∞              /skills (always learning)',c:'c'},
+  ],
+  'kubectl get pods':()=>[
+    {t:'NAMESPACE   NAME                    READY  STATUS',c:'y'},
+    {t:'skills      jenkins-cicd            1/1    Running ✓',c:'g'},
+    {t:'skills      docker-k8s-helm         1/1    Running ✓',c:'g'},
+    {t:'skills      aws-cloud-infra         1/1    Running ✓',c:'g'},
+    {t:'skills      prometheus-grafana      1/1    Running ✓',c:'g'},
+    {t:'skills      spring-boot-java        1/1    Running ✓',c:'g'},
+    {t:'skills      bash-scripting          1/1    Running ✓',c:'g'},
+    {t:'skills      linux-admin             1/1    Running ✓',c:'g'},
+  ],
+  'docker ps':()=>[
+    {t:'CONTAINER ID  IMAGE             STATUS   PORTS',c:'y'},
+    {t:'a1b2c3d4      jenkins:latest    Up       8080/tcp',c:'g'},
+    {t:'e5f6g7h8      prometheus:v2     Up       9090/tcp',c:'g'},
+    {t:'i9j0k1l2      grafana:latest    Up       3000/tcp',c:'g'},
+    {t:'m3n4o5p6      spring-app:prod   Up       8443/tcp',c:'g'},
+    {t:'q7r8s9t0      nginx:alpine      Up       80,443/tcp',c:'g'},
+  ],
+  'ping aws':()=>[
+    {t:'PING ec2.amazonaws.com',c:''},
+    {t:'64 bytes: seq=1 ttl=55 time=11.2ms',c:'g'},
+    {t:'64 bytes: seq=2 ttl=55 time=10.8ms',c:'g'},
+    {t:'64 bytes: seq=3 ttl=55 time=11.5ms',c:'g'},
+    {t:'--- 3 packets 0% loss | AWS CLF-C02 Certified ☁️',c:'y'},
+  ],
+};
+
+function addWelcome(){
+  const e=document.createElement('div');
+  e.className='o-r c';e.style.marginBottom='12px';
+  e.textContent="Welcome to Cyril's portfolio terminal — type 'help' to see all commands.";
+  po.appendChild(e);
+}
+addWelcome();
+
+function addOutput(cmd,res){
+  const b=document.createElement('div');b.className='o-block';
+  const c=document.createElement('div');c.className='o-cmd';c.textContent=cmd;b.appendChild(c);
+  for(const r of res){const e=document.createElement('div');e.className=`o-r ${r.c||''}`;e.textContent=r.t;b.appendChild(e);}
+  po.appendChild(b);po.scrollTop=po.scrollHeight;
+}
+
+function rc(cmd){
+  cmd=cmd.trim();if(!cmd)return;
+  if(hist[hist.length-1]!==cmd)hist.push(cmd);hidx=hist.length;
+  if(cmd==='clear'){po.innerHTML='';addWelcome();pi.value='';return;}
+  const fn=cmds[cmd.toLowerCase()];
+  addOutput(cmd,fn?fn():[{t:`bash: ${cmd}: command not found — try 'help'`,c:'r'}]);
+  pi.value='';
+}
+pi.addEventListener('keydown',e=>{
+  if(e.key==='Enter')rc(pi.value);
+  else if(e.key==='ArrowUp'){e.preventDefault();if(hidx>0){hidx--;pi.value=hist[hidx];}}
+  else if(e.key==='ArrowDown'){e.preventDefault();if(hidx<hist.length-1){hidx++;pi.value=hist[hidx];}else{hidx=hist.length;pi.value='';}}
+  else if(e.key==='Tab'){e.preventDefault();const v=pi.value.toLowerCase();const m=Object.keys(cmds).find(k=>k.startsWith(v)&&k!==v);if(m)pi.value=m;}
+});
+
+/* ══ FLIP CARDS - click only, no hover ══ */
+document.querySelectorAll('.flip-card').forEach(function(card){
+  card.addEventListener('click', function(e){
+    this.classList.toggle('flipped');
+  });
+});
+
+/* ══ FADE IN OBSERVER ══ */
+const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vis')})},{threshold:.08});
+document.querySelectorAll('.fi').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
